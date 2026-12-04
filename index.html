@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECOs - Ressoando Memórias e Afetos</title>
+<style>
+  :root { --azul: #1e3a5f; --ouro: #d97706; --fundo: #f8fafc; --texto: #0f172a; --cinza: #475569; --branco: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--fundo); color: var(--texto); font-size: 16px; line-height: 1.5; }
+  header { background: var(--azul); color: #fff; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  header strong { font-size: 1.4rem; color: #fbbf24; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  .oculto { display: none !important; }
+  h1 { color: var(--azul); font-size: 1.7rem; margin: 10px 0; }
+  h2 { color: var(--azul); font-size: 1.3rem; margin: 22px 0 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 4px; }
+  p.sub { color: var(--cinza); margin-top: 0; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 20px; }
+  .cartao { background: var(--branco); border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .cartao h2 { border: none; margin-top: 0; }
+  .aviso-demo { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px 14px; color: #78350f; font-size: 0.95rem; margin-top: 16px; }
+  .card { background: var(--branco); border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; margin-top: 16px; }
+  label { display: block; font-weight: bold; margin: 10px 0 4px; color: var(--texto); }
+  input, select, textarea { width: 100%; padding: 10px; font-size: 1rem; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; }
+  textarea { min-height: 90px; resize: vertical; }
+  button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 16px; font-size: 1rem; background: var(--azul); color: #fff; margin-top: 10px; }
+  button.secundario { background: #e2e8f0; color: var(--texto); }
+  button.perigo { background: #b91c1c; }
+  button.ouro { background: var(--ouro); }
+  button.pequeno { padding: 4px 10px; font-size: 0.85rem; margin-top: 0; }
+  .linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .linha > * { flex: 1 1 200px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 10px; }
+  .kpi { background: #f1f5f9; border-radius: 10px; padding: 12px; }
+  .kpi small { color: var(--cinza); display: block; }
+  .kpi b { font-size: 1.15rem; }
+  .item { border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin-top: 8px; background: #fff; }
+  .item small { color: var(--cinza); }
+  .vazio { color: var(--cinza); font-style: italic; }
+  .erro { color: #b91c1c; font-weight: bold; }
+  .abas button { background: #e2e8f0; color: var(--texto); margin-right: 6px; }
+  .abas button.ativa { background: var(--azul); color: #fff; }
+  /* Tela do idoso: letras grandes e alto contraste */
+  .idoso-tela { background: #0b1120; color: #f8fafc; min-height: 80vh; border-radius: 14px; padding: 24px; text-align: center; }
+  .idoso-tela h1 { color: #fde68a; font-size: 2rem; }
+  .idoso-tela input { font-size: 2.2rem; text-align: center; letter-spacing: 0.4em; max-width: 280px; margin: 10px auto; display: block; }
+  .idoso-tela textarea { font-size: 1.4rem; min-height: 120px; background: #111827; color: #fff; border-color: #fde68a; }
+  .botao-grande { background: var(--ouro); color: #111827; font-size: 1.6rem; font-weight: bold; padding: 22px; width: 100%; max-width: 420px; border-radius: 16px; margin: 16px auto; display: block; }
+  .resposta-grande { font-size: 1.5rem; line-height: 1.6; background: #111827; border-radius: 12px; padding: 18px; margin-top: 16px; min-height: 80px; color: #fde68a; }
+  .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%) translateY(120px); background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 10px; transition: transform .3s; max-width: 90%; z-index: 9; }
+  .toast.ativo { transform: translateX(-50%) translateY(0); }
+  footer { text-align: center; color: var(--cinza); font-size: 0.85rem; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <strong>ECOs • Ressoando Memórias e Afetos</strong>
+  <button class="secundario pequeno" onclick="ir('portal')">Início</button>
+</header>
+
+<main>
+
+  <!-- PORTAL -->
+  <section id="portal">
+    <h1>Acolhimento por voz para idosos e famílias</h1>
+    <p class="sub">Silver Economy & HealthTech • UNINASSAU Aracaju</p>
+    <div class="cartoes">
+      <div class="cartao">
+        <h2>Aplicação do Idoso</h2>
+        <p>Conversa por voz com letras grandes e alto contraste. Entre com o PIN de 4 números.</p>
+        <button class="ouro" onclick="ir('idoso')">Entrar como Idoso</button>
+      </div>
+      <div class="cartao">
+        <h2>Painel da Família</h2>
+        <p>Cadastre o idoso, gere o PIN, registre memórias e acompanhe as conversas.</p>
+        <button onclick="ir('familia')">Acessar Painel da Família</button>
+      </div>
+    </div>
+    <div class="aviso-demo">
+      <strong>Versão de demonstração.</strong> Os dados são guardados apenas neste navegador. Um cadastro feito no computador não aparece no celular. A conversa usa respostas simuladas, e não uma inteligência artificial real.
+    </div>
+  </section>
+
+  <!-- FAMILIA: LOGIN E CADASTRO -->
+  <section id="familia" class="oculto">
+    <div id="auth">
+      <h1>Painel da Família</h1>
+      <p class="sub">Acesso para familiares, responsáveis e cuidadores.</p>
+      <div class="abas">
+        <button id="aba-login" class="ativa" onclick="mostrarAba('login')">Entrar</button>
+        <button id="aba-cadastro" onclick="mostrarAba('cadastro')">Criar conta</button>
+      </div>
+
+      <form id="form-login" class="card" onsubmit="entrarFamilia(event)">
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" required placeholder="seuemail@exemplo.com">
+        <label for="login-senha">Senha</label>
+        <input id="login-senha" type="password" required>
+        <button type="submit">Acessar painel</button>
+        <p class="sub" style="margin-top:12px;">Demonstração: familia@ecos.com.br / 123456</p>
+      </form>
+
+      <form id="form-cadastro" class="card oculto" onsubmit="criarConta(event)">
+        <label for="cad-nome">Nome completo</label>
+        <input id="cad-nome" required placeholder="Ex: Maria Luiza">
+        <label for="cad-email">E-mail</label>
+        <input id="cad-email" type="email" required placeholder="seuemail@exemplo.com">
+        <label for="cad-senha">Senha (mínimo 8 caracteres)</label>
+        <input id="cad-senha" type="password" minlength="8" required>
+        <button type="submit">Cadastrar e entrar</button>
+      </form>
+    </div>
+
+    <div id="painel" class="oculto">
+      <div class="linha">
+        <h1 style="flex:1 1 auto;">Painel da Família</h1>
+        <span id="usuario-logado" class="sub"></span>
+        <button class="secundario pequeno" onclick="sairFamilia()">Sair</button>
+      </div>
+
+      <div class="card">
+        <label for="sel-idoso">Idoso selecionado</label>
+        <select id="sel-idoso" onchange="renderPainel()"></select>
+      </div>
+
+      <div id="detalhes" class="oculto">
+        <div class="kpis">
+          <div class="kpi"><small>Nome</small><b id="d-nome">-</b></div>
+          <div class="kpi"><small>Ente querido</small><b id="d-ente">-</b></div>
+          <div class="kpi"><small>PIN de acesso do idoso</small><b id="d-pin">••••</b>
+            <div><button class="secundario pequeno" onclick="alternarPin()">Mostrar PIN</button></div></div>
+          <div class="kpi"><small>Plano</small><b id="d-plano">-</b>
+            <div><button id="btn-upgrade" class="ouro pequeno oculto" onclick="ativarPremium()">Ativar Premium</button></div></div>
+          <div class="kpi"><small>Memórias</small><b id="d-mem">0</b></div>
+          <div class="kpi"><small>Voz</small><b id="d-voz">-</b></div>
+        </div>
+
+        <h2>Cadastrar memória ou história feliz</h2>
+        <form class="card" onsubmit="salvarMemoria(event)">
+          <label for="m-titulo">Título da lembrança</label>
+          <input id="m-titulo" required placeholder="Ex: Nossas tardes na varanda">
+          <label for="m-categoria">Categoria</label>
+          <select id="m-categoria">
+            <option value="afetiva">Lembrança afetiva</option>
+            <option value="cotidiano">Rotina e cotidiano</option>
+            <option value="marcante">Data marcante / família</option>
+          </select>
+          <label for="m-conteudo">Descrição</label>
+          <textarea id="m-conteudo" required placeholder="Lugares, cheiros, músicas e histórias felizes..."></textarea>
+          <button type="submit">Salvar memória</button>
+        </form>
+        <div id="lista-memorias"></div>
+
+        <h2>Voz do ente querido (LGPD)</h2>
+        <form class="card" onsubmit="enviarAmostra(event)">
+          <label for="v-arquivo">Arquivo de áudio ou vídeo</label>
+          <input id="v-arquivo" type="file" accept="audio/*,video/*" required>
+          <label style="font-weight:normal;"><input type="checkbox" id="v-consent" required style="width:auto;"> Autorizo, como responsável, o uso deste arquivo exclusivamente para a voz do ECOs deste idoso.</label>
+          <button type="submit">Registrar amostra</button>
+          <p class="sub">Versão de demonstração: o nome do arquivo e o consentimento são registrados, mas o arquivo não é guardado nem clonado.</p>
+        </form>
+
+        <h2>Conversas recentes</h2>
+        <div id="lista-sessoes"></div>
+
+        <h2>Direito ao esquecimento (LGPD)</h2>
+        <div class="card">
+          <p>Apaga o perfil do idoso, memórias, conversas e amostras de voz.</p>
+          <button class="perigo" onclick="esquecer()">Apagar este perfil definitivamente</button>
+        </div>
+      </div>
+
+      <h2>Cadastrar novo idoso</h2>
+      <form class="card" onsubmit="cadastrarIdoso(event)">
+        <label for="n-nome">Nome do idoso</label>
+        <input id="n-nome" required placeholder="Ex: Dona Maria">
+        <label for="n-idade">Idade</label>
+        <input id="n-idade" type="number" min="50" max="120" value="75" required>
+        <label for="n-ente">Nome do ente querido representado</label>
+        <input id="n-ente" required placeholder="Ex: Seu José">
+        <label for="n-parentesco">Grau de parentesco</label>
+        <input id="n-parentesco" required placeholder="Ex: Esposo / Filho(a)">
+        <label for="n-plano">Plano</label>
+        <select id="n-plano">
+          <option value="premium">Premium (R$ 39,90/mês, demonstração)</option>
+          <option value="freemium">Gratuito (até 5 memórias e 15 min)</option>
+        </select>
+        <button type="submit">Criar perfil e gerar PIN</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- IDOSO -->
+  <section id="idoso" class="oculto">
+    <div id="pin-tela" class="idoso-tela">
+      <h1>Olá! Digite seu código de 4 números</h1>
+      <p>Peça o código ao seu familiar.</p>
+      <form onsubmit="entrarPin(event)">
+        <input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required aria-label="Código de 4 números">
+        <button class="botao-grande" type="submit">ENTRAR PARA CONVERSAR</button>
+      </form>
+    </div>
+
+    <div id="conversa-tela" class="idoso-tela oculto">
+      <h1 id="cumprimento">Estou aqui com você.</h1>
+      <p id="quem" style="font-size:1.2rem;"></p>
+      <button class="botao-grande" onclick="ouvir()">🎙️ TOCAR PARA FALAR</button>
+      <form onsubmit="enviarTexto(event)">
+        <textarea id="fala" placeholder="Ou escreva aqui o que deseja dizer..."></textarea>
+        <button class="ouro" type="submit" style="font-size:1.2rem;">Enviar</button>
+      </form>
+      <div id="resposta" class="resposta-grande" aria-live="polite"></div>
+      <button class="secundario" style="margin-top:24px;" onclick="sairIdoso()">Trocar perfil</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>ECOs • Ressoando Memórias e Afetos • Versão de demonstração</footer>
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CHAVE = 'ecos_v4';
+  var LIMITE_MIN = 15, LIMITE_MEM = 5, LIMITE_B2B = 15;
+  var MAX_BYTES = 15 * 1024 * 1024;
+
+  var db = null;
+  var sessao = null;      // familiar logado
+  var idosoAtual = null;  // idoso logado com PIN
+  var idosoSelId = null;
+  var pinVisivel = false;
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function aviso(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('ativo');
+    clearTimeout(t._fecha);
+    t._fecha = setTimeout(function () { t.classList.remove('ativo'); }, 4000);
+  }
+
+  async function sha256(texto) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(texto)));
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function salvar() { localStorage.setItem(CHAVE, JSON.stringify(db)); }
+
+  function novoId() { db.seq += 1; return db.seq; }
+
+  async function criarBanco() {
+    var h = await sha256('123456');
+    var agora = new Date().toISOString();
+    return {
+      seq: 100,
+      familiares: [
+        { id: 1, nome: 'Iara Matias', email: 'familia@ecos.com.br', senha: h, perfil: 'familiar' },
+        { id: 2, nome: 'Dra. Camila Souza (ILPI Vida Plena)', email: 'clinica@ecos.com.br', senha: h, perfil: 'cuidador_b2b' }
+      ],
+      idosos: [
+        { id: 1, familiarId: 1, nome: 'Dona Helena', idade: 78, pin: '1020', enteQuerido: 'Seu Antônio', parentesco: 'Esposo', plano: 'premium', minutos: 0, criadoEm: agora },
+        { id: 2, familiarId: 1, nome: 'Seu Joaquim', idade: 84, pin: '3040', enteQuerido: 'Dona Clara', parentesco: 'Esposa', plano: 'freemium', minutos: 0, criadoEm: agora },
+        { id: 3, familiarId: 2, nome: 'Dona Tereza', idade: 81, pin: '5060', enteQuerido: 'Mariana', parentesco: 'Filha', plano: 'b2b', minutos: 0, criadoEm: agora }
+      ],
+      memorias: [
+        { id: 1, idosoId: 1, titulo: 'Nossas tardes na Orla de Atalaia', conteudo: 'Tomávamos água de coco vendo o pôr do sol em Aracaju enquanto ouvíamos Luiz Gonzaga.', categoria: 'afetiva' },
+        { id: 2, idosoId: 1, titulo: 'O jardim de rosas da varanda', conteudo: 'Você cuidava das rosas todas as manhãs com o regador azul antes do café com bolo de milho.', categoria: 'cotidiano' },
+        { id: 3, idosoId: 2, titulo: 'Pescaria no Rio São Francisco', conteudo: 'Saíamos bem cedo de barco em Piranhas e voltávamos para almoçar peixada fresca.', categoria: 'afetiva' },
+        { id: 4, idosoId: 3, titulo: 'Formatura na praça', conteudo: 'Você me deu um abraço apertado e disse que tinha muito orgulho da nossa família.', categoria: 'marcante' }
+      ],
+      amostras: [],
+      sessoes: []
+    };
+  }
+
+  // ---------- Navegação ----------
+  window.ir = function (tela) {
+    ['portal', 'familia', 'idoso'].forEach(function (s) { $(s).classList.toggle('oculto', s !== tela); });
+    if (tela === 'familia') {
+      $('auth').classList.toggle('oculto', !!sessao);
+      $('painel').classList.toggle('oculto', !sessao);
+      if (sessao) renderPainel();
+    }
+    if (tela === 'idoso') {
+      $('pin-tela').classList.toggle('oculto', !!idosoAtual);
+      $('conversa-tela').classList.toggle('oculto', !idosoAtual);
+      if (idosoAtual) mostrarConversa();
+    }
+    window.scrollTo(0, 0);
+  };
+
+  window.mostrarAba = function (aba) {
+    var login = aba === 'login';
+    $('form-login').classList.toggle('oculto', !login);
+    $('form-cadastro').classList.toggle('oculto', login);
+    $('aba-login').classList.toggle('ativa', login);
+    $('aba-cadastro').classList.toggle('ativa', !login);
+  };
+
+  // ---------- Familia ----------
+  window.entrarFamilia = async function (e) {
+    e.preventDefault();
+    var email = $('login-email').value.trim().toLowerCase();
+    var senha = await sha256($('login-senha').value);
+    var u = db.familiares.find(function (f) { return f.email === email && f.senha === senha; });
+    if (!u) return aviso('E-mail ou senha incorretos.');
+    definirSessao(u);
+  };
+
+  window.criarConta = async function (e) {
+    e.preventDefault();
+    var nome = $('cad-nome').value.trim();
+    var email = $('cad-email').value.trim().toLowerCase();
+    var senha = $('cad-senha').value;
+    if (senha.length < 8) return aviso('A senha deve ter no mínimo 8 caracteres.');
+    if (db.familiares.some(function (f) { return f.email === email; })) return aviso('Já existe uma conta com este e-mail.');
+    var u = { id: novoId(), nome: nome, email: email, senha: await sha256(senha), perfil: 'familiar' };
+    db.familiares.push(u);
+    salvar();
+    definirSessao(u);
+    aviso('Conta criada com sucesso.');
+  };
+
+  function definirSessao(u) {
+    sessao = { id: u.id, nome: u.nome, perfil: u.perfil };
+    localStorage.setItem('ecos_sessao', JSON.stringify(sessao));
+    ir('familia');
+  }
+
+  window.sairFamilia = function () {
+    sessao = null;
+    localStorage.removeItem('ecos_sessao');
+    $('login-senha').value = '';
+    ir('familia');
+  };
+
+  function meusIdosos() {
+    return db.idosos.filter(function (i) { return i.familiarId === sessao.id; });
+  }
+
+  function idosoSelecionado() {
+    var lista = meusIdosos();
+    return lista.find(function (i) { return String(i.id) === String(idosoSelId); }) || null;
+  }
+
+  window.renderPainel = function () {
+    if (!sessao) return;
+    $('usuario-logado').textContent = '| ' + sessao.nome + (sessao.perfil === 'cuidador_b2b' ? ' (Conta institucional)' : '');
+    var lista = meusIdosos();
+    var sel = $('sel-idoso');
+    if (sel.dataset.ok !== '1' || sel.options.length !== lista.length) {
+      sel.innerHTML = lista.length
+        ? lista.map(function (i) { return '<option value="' + i.id + '">' + esc(i.nome) + ' (' + esc(i.enteQuerido) + ')</option>'; }).join('')
+        : '<option value="">Nenhum idoso cadastrado ainda</option>';
+      sel.dataset.ok = '1';
+    }
+    if (lista.length && !lista.some(function (i) { return String(i.id) === sel.value; })) sel.value = String(lista[0].id);
+    idosoSelId = sel.value;
+    var i = idosoSelecionado();
+    $('detalhes').classList.toggle('oculto', !i);
+    if (!i) return;
+
+    $('d-nome').textContent = i.nome;
+    $('d-ente').textContent = i.enteQuerido + ' (' + i.parentesco + ')';
+    $('d-pin').textContent = pinVisivel ? i.pin : '••••';
+    $('d-plano').textContent = i.plano === 'freemium'
+      ? 'Gratuito (' + Number(i.minutos).toFixed(1) + '/' + LIMITE_MIN + ' min)'
+      : i.plano.toUpperCase();
+    $('btn-upgrade').classList.toggle('oculto', i.plano !== 'freemium');
+
+    var mems = db.memorias.filter(function (m) { return m.idosoId === i.id; });
+    $('d-mem').textContent = i.plano === 'freemium' ? mems.length + '/' + LIMITE_MEM : String(mems.length);
+
+    var amostras = db.amostras.filter(function (a) { return a.idosoId === i.id; });
+    $('d-voz').textContent = amostras.length ? 'Amostra registrada' : 'Voz do dispositivo';
+
+    $('lista-memorias').innerHTML = mems.length
+      ? mems.slice().reverse().map(function (m) {
+          return '<div class="item"><div class="linha"><strong style="flex:1 1 auto;">' + esc(m.titulo) + '</strong>' +
+            '<small>' + esc(m.categoria) + '</small>' +
+            '<button class="perigo pequeno" onclick="apagarMemoria(' + m.id + ')">Excluir</button></div>' +
+            '<p style="margin:6px 0 0;">' + esc(m.conteudo) + '</p></div>';
+        }).join('')
+      : '<p class="vazio">Nenhuma memória cadastrada para este idoso.</p>';
+
+    var sess = db.sessoes.filter(function (s) { return s.idosoId === i.id; }).slice(-10).reverse();
+    $('lista-sessoes').innerHTML = sess.length
+      ? sess.map(function (s) {
+          return '<div class="item"><strong>Idoso: "' + esc(s.falaIdoso) + '"</strong> <small>(' + esc(s.emocao) + ')</small>' +
+            '<p style="margin:6px 0 0;"><b>ECOs:</b> ' + esc(s.respostaIa) + '</p></div>';
+        }).join('')
+      : '<p class="vazio">Nenhuma conversa registrada ainda.</p>';
+  };
+
+  window.alternarPin = function () { pinVisivel = !pinVisivel; renderPainel(); };
+
+  window.cadastrarIdoso = function (e) {
+    e.preventDefault();
+    var nome = $('n-nome').value.trim();
+    var idade = Number($('n-idade').value);
+    var ente = $('n-ente').value.trim();
+    var parentesco = $('n-parentesco').value.trim();
+    if (!Number.isInteger(idade) || idade < 50 || idade > 120) return aviso('A idade deve estar entre 50 e 120 anos.');
+    if (sessao.perfil === 'cuidador_b2b' && meusIdosos().length >= LIMITE_B2B) return aviso('Limite de ' + LIMITE_B2B + ' residentes atingido.');
+    var pin = gerarPin();
+    if (!pin) return aviso('Não foi possível gerar um PIN livre.');
+    var plano = sessao.perfil === 'cuidador_b2b' ? 'b2b' : $('n-plano').value;
+    db.idosos.push({ id: novoId(), familiarId: sessao.id, nome: nome, idade: idade, pin: pin, enteQuerido: ente, parentesco: parentesco, plano: plano, minutos: 0, criadoEm: new Date().toISOString() });
+    salvar();
+    e.target.reset();
+    $('n-idade').value = '75';
+    $('sel-idoso').dataset.ok = '0';
+    aviso('Perfil criado! PIN gerado: ' + pin);
+    renderPainel();
+  };
+
+  function gerarPin() {
+    for (var t = 0; t < 200; t++) {
+      var pin = String(1000 + Math.floor(Math.random() * 9000));
+      if (!db.idosos.some(function (i) { return i.pin === pin; })) return pin;
+    }
+    return null;
+  }
+
+  window.salvarMemoria = function (e) {
+    e.preventDefault();
+    var i = idosoSelecionado();
+    if (!i) return;
+    var total = db.memorias.filter(function (m) { return m.idosoId === i.id; }).length;
+    if (i.plano === 'freemium' && total >= LIMITE_MEM) return aviso('Limite de ' + LIMITE_MEM + ' memórias do plano gratuito. Ative o Premium.');
+    db.memorias.push({ id: novoId(), idosoId: i.id, titulo: $('m-titulo').value.trim(), conteudo: $('m-conteudo').value.trim(), categoria: $('m-categoria').value });
+    salvar();
+    e.target.reset();
+    aviso('Memória salva.');
+    renderPainel();
+  };
+
+  window.apagarMemoria = function (id) {
+    db.memorias = db.memorias.filter(function (m) { return m.id !== id; });
+    salvar();
+    renderPainel();
+  };
+
+  window.enviarAmostra = function (e) {
+    e.preventDefault();
+    var i = idosoSelecionado();
+    if (!i) return;
+    if (i.plano === 'freemium') return aviso('A clonagem de voz exige o plano Premium.');
+    var arquivo = $('v-arquivo').files[0];
+    if (!arquivo) return aviso('Escolha um arquivo.');
+    if (arquivo.size > MAX_BYTES) return aviso('O arquivo excede o limite de 15 MB.');
+    db.amostras.push({ id: novoId(), idosoId: i.id, nomeArquivo: arquivo.name, consentidoEm: new Date().toISOString() });
+    salvar();
+    e.target.reset();
+    aviso('Amostra registrada (demonstração: o arquivo não é guardado).');
+    renderPainel();
+  };
+
+  window.ativarPremium = function () {
+    var i = idosoSelecionado();
+    if (!i) return;
+    i.plano = 'premium';
+    salvar();
+    aviso('Premium ativado (demonstração, sem pagamento).');
+    renderPainel();
+  };
+
+  window.esquecer = function () {
+    var i = idosoSelecionado();
+    if (!i) return;
+    if (!confirm('Apagar definitivamente o perfil de ' + i.nome + ', suas memórias, conversas e amostras? Esta ação não pode ser desfeita.')) return;
+    db.sessoes = db.sessoes.filter(function (s) { return s.idosoId !== i.id; });
+    db.amostras = db.amostras.filter(function (a) { return a.idosoId !== i.id; });
+    db.memorias = db.memorias.filter(function (m) { return m.idosoId !== i.id; });
+    db.idosos = db.idosos.filter(function (x) { return x.id !== i.id; });
+    salvar();
+    $('sel-idoso').dataset.ok = '0';
+    aviso('Perfil apagado.');
+    renderPainel();
+  };
+
+  // ---------- Idoso ----------
+  window.entrarPin = function (e) {
+    e.preventDefault();
+    var pin = $('pin').value.trim();
+    if (!/^\d{4}$/.test(pin)) return aviso('Digite os 4 números do código.');
+    var i = db.idosos.find(function (x) { return x.pin === pin; });
+    if (!i) return aviso('Código não encontrado. Verifique com seu familiar.');
+    idosoAtual = { id: i.id, nome: i.nome, enteQuerido: i.enteQuerido, plano: i.plano };
+    sessionStorage.setItem('ecos_idoso', JSON.stringify(idosoAtual));
+    $('pin').value = '';
+    ir('idoso');
+  };
+
+  window.sairIdoso = function () {
+    idosoAtual = null;
+    sessionStorage.removeItem('ecos_idoso');
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    ir('idoso');
+  };
+
+  function mostrarConversa() {
+    $('cumprimento').textContent = 'Olá, ' + idosoAtual.nome + '! Estou aqui com você.';
+    $('quem').textContent = 'Toque no botão dourado para falar com ' + idosoAtual.enteQuerido + '.';
+  }
+
+  window.ouvir = function () {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return aviso('Este navegador não tem reconhecimento de voz. Escreva no campo abaixo.');
+    var rec = new SR();
+    rec.lang = 'pt-BR';
+    rec.interimResults = false;
+    rec.onresult = function (ev) {
+      var t = ev.results[0][0].transcript;
+      $('fala').value = t;
+      responder(t);
+    };
+    rec.onerror = function () { aviso('Não consegui ouvir bem. Tente novamente.'); };
+    rec.start();
+  };
+
+  window.enviarTexto = function (e) {
+    e.preventDefault();
+    var t = $('fala').value.trim();
+    if (!t) return;
+    $('fala').value = '';
+    responder(t);
+  };
+
+  function responder(fala) {
+    if (!idosoAtual) return;
+    var i = db.idosos.find(function (x) { return x.id === idosoAtual.id; });
+    if (!i) return sairIdoso();
+    if (i.plano === 'freemium' && i.minutos >= LIMITE_MIN) {
+      $('resposta').textContent = 'O tempo gratuito de hoje acabou. Peça ajuda ao seu familiar.';
+      return;
+    }
+    var mems = db.memorias.filter(function (m) { return m.idosoId === i.id; });
+    var r = gerarResposta(i.nome, i.enteQuerido, fala, mems);
+    var duracao = Math.max(4, Math.ceil(r.texto.length / 15));
+    i.minutos = Math.round((i.minutos + duracao / 60) * 100) / 100;
+    db.sessoes.push({ id: novoId(), idosoId: i.id, falaIdoso: fala, respostaIa: r.texto, emocao: r.emocao, criadoEm: new Date().toISOString() });
+    salvar();
+    $('resposta').textContent = r.texto;
+    falar(r.texto);
+  }
+
+  function falar(texto) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'pt-BR';
+    u.rate = 0.9;
+    window.speechSynthesis.speak(u);
+  }
+
+  // ---------- Assistente simulado (regras) ----------
+  function analisarEmocao(fala) {
+    var t = (fala || '').toLowerCase();
+    if (['cadê', 'cade', 'onde está', 'onde esta', 'procurando', 'sumiu', 'perdido', 'quando volta'].some(function (p) { return t.indexOf(p) !== -1; })) return 'desorientacao';
+    if (['saudade', 'triste', 'sozinho', 'sozinha', 'chorando', 'medo', 'morreu', 'partiu', 'falta'].some(function (p) { return t.indexOf(p) !== -1; })) return 'luto_ansiedade';
+    return 'acolhimento';
+  }
+
+  function selecionarMemoria(fala, mems) {
+    if (!mems.length) return null;
+    var palavras = (fala || '').toLowerCase().split(/\W+/).filter(function (p) { return p.length > 3; });
+    for (var k = 0; k < mems.length; k++) {
+      var alvo = (mems[k].titulo + ' ' + mems[k].conteudo).toLowerCase();
+      if (palavras.some(function (p) { return alvo.indexOf(p) !== -1; })) return mems[k];
+    }
+    return mems[Math.floor(Math.random() * mems.length)];
+  }
+
+  function gerarResposta(nomeIdoso, enteQuerido, fala, mems) {
+    var emocao = analisarEmocao(fala);
+    var mem = selecionarMemoria(fala, mems);
+    var trecho = mem ? 'Lembra de ' + mem.titulo + '? ' + mem.conteudo : 'Lembra das nossas tardes tranquilas conversando e tomando café juntos?';
+    var validacao = 'Oi, ' + nomeIdoso + ', meu bem. Aqui é ' + enteQuerido + ', que alegria ouvir sua voz.';
+    if (emocao === 'desorientacao') validacao = 'Calma, ' + nomeIdoso + ', respira fundo comigo. Eu estou aqui pertinho cuidando de você, não precisa ter pressa nem preocupação.';
+    if (emocao === 'luto_ansiedade') validacao = 'Eu sei que o coração aperta de saudade às vezes, ' + nomeIdoso + ', mas o nosso amor e as nossas lembranças continuam vivos aqui com você.';
+    return { texto: validacao + ' ' + trecho + ' Me conta o que você mais gostava naquele momento.', emocao: emocao };
+  }
+
+  // ---------- Inicialização ----------
+  async function iniciar() {
+    var salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { salvo = null; }
+    db = salvo || await criarBanco();
+    if (!salvo) salvar();
+    try { sessao = JSON.parse(localStorage.getItem('ecos_sessao')); } catch (e) { sessao = null; }
+    try { idosoAtual = JSON.parse(sessionStorage.getItem('ecos_idoso')); } catch (e) { idosoAtual = null; }
+    ir('portal');
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>
