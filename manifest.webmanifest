@@ -1,0 +1,9 @@
+{
+  "name": "ECOs - Acolhimento por Voz",
+  "short_name": "ECOs",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a12",
+  "theme_color": "#f59e0b",
+  "description": "Assistente conversacional afetivo com voz sintetica para idosos."
+}

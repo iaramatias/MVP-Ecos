@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOs - Acesso e Painel da Família</title>
+  <link rel="stylesheet" href="../estilo.css" />
+</head>
+<body class="modo-familia">
+
+  <section id="tela-auth-familia" class="auth-wrapper">
+    <div class="auth-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1.5rem; color:#0f172a;">ECOs <span style="color:#f59e0b;">•</span></strong>
+        <a href="../" style="font-size:0.85rem; color:#2563eb; text-decoration:none; font-weight:700;">← Início</a>
+      </div>
+      <p style="color:#475569; font-size:0.92rem; margin-top:0.35rem;">
+        Acesso exclusivo para familiares, responsáveis legais e cuidadores institucionais.
+      </p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tab-login" class="auth-tab ativa">Entrar</button>
+        <button type="button" id="tab-cadastro" class="auth-tab">Criar Conta</button>
+      </div>
+
+      <form id="form-login">
+        <div class="campo">
+          <label for="login-email">E-mail</label>
+          <input type="email" id="login-email" class="input-padrao" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="campo">
+          <label for="login-senha">Senha</label>
+          <input type="password" id="login-senha" class="input-padrao" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn-acao">Acessar Painel</button>
+      </form>
+
+      <form id="form-cadastro" class="oculto">
+        <div class="campo">
+          <label for="cad-nome">Nome Completo ou Instituição</label>
+          <input type="text" id="cad-nome" class="input-padrao" placeholder="Ex: Maria Luiza" required />
+        </div>
+        <div class="campo">
+          <label for="cad-email">E-mail</label>
+          <input type="email" id="cad-email" class="input-padrao" placeholder="seuemail@exemplo.com" required />
+        </div>
+        <div class="campo">
+          <label for="cad-perfil">Modalidade da Conta</label>
+          <select id="cad-perfil" class="input-padrao">
+            <option value="familiar">Familiar / Responsável (B2C)</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="cad-senha">Senha (mínimo 8 caracteres)</label>
+          <input type="password" id="cad-senha" class="input-padrao" minlength="8" required />
+        </div>
+        <button type="submit" class="btn-acao">Cadastrar e Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="painel-familia-app" class="oculto">
+    <nav class="navbar-familia">
+      <div>
+        <strong style="font-size: 1.35rem; color: #f59e0b;">ECOs</strong>
+        <span id="info-usuario-logado" style="opacity: 0.9; margin-left: 0.5rem; font-size:0.92rem;"></span>
+      </div>
+      <div class="navbar-links">
+        <select id="select-idoso-familia" class="input-padrao" style="width:auto; min-width:230px;" aria-label="Selecionar idoso"></select>
+        <a href="../idoso/index.html" target="_blank" class="btn-link-idoso">
+          Abrir Tela do Idoso ↗
+        </a>
+        <button type="button" id="btn-logout" class="btn-sair">Sair</button>
+      </div>
+    </nav>
+
+    <main class="dashboard-grid">
+
+      <section class="card kpi-card col-3">
+        <span class="kpi-rotulo">Idoso Selecionado</span>
+        <div id="kpi-nome-idoso" class="kpi-valor">-</div>
+        <span id="kpi-ente-querido" style="font-size:0.86rem; color:#475569;">-</span>
+      </section>
+
+      <section class="card kpi-card slate col-3">
+        <span class="kpi-rotulo">PIN de Acesso do Idoso</span>
+        <div id="kpi-pin-idoso" class="kpi-valor">••••</div>
+        <button type="button" id="btn-toggle-pin" class="btn-secundario">Mostrar PIN</button>
+      </section>
+
+      <section class="card kpi-card amber col-3">
+        <span class="kpi-rotulo">Memórias Criptografadas</span>
+        <div id="kpi-total-memorias" class="kpi-valor">0</div>
+        <span id="kpi-plano-idoso" style="font-size:0.86rem; color:#475569;">Plano ativo</span>
+        <div id="box-upgrade-plano"></div>
+      </section>
+
+      <section class="card kpi-card emerald col-3">
+        <span class="kpi-rotulo">Síntese Vocal (LGPD)</span>
+        <div id="kpi-status-voz" class="kpi-valor" style="font-size:1.3rem;">Voz Base</div>
+        <span id="kpi-detalhe-voz" style="font-size:0.86rem; color:#475569;">Aguardando amostra</span>
+      </section>
+
+      <section class="card col-6">
+        <span class="secao-tag">Gestão de Perfis</span>
+        <h2>Cadastrar Novo Idoso</h2>
+        <p class="card-desc">Crie um perfil com PIN exclusivo para o idoso acessar sem precisar de e-mail ou senha.</p>
+        <form id="form-novo-idoso">
+          <div class="campo">
+            <label for="novo-idoso-nome">Nome do Idoso(a)</label>
+            <input type="text" id="novo-idoso-nome" class="input-padrao" placeholder="Ex: Dona Maria" required />
+          </div>
+          <div class="campo">
+            <label for="novo-idoso-idade">Idade</label>
+            <input type="number" id="novo-idoso-idade" class="input-padrao" min="50" max="120" value="75" required />
+          </div>
+          <div class="campo">
+            <label for="novo-idoso-ente">Nome do Ente Querido Representado</label>
+            <input type="text" id="novo-idoso-ente" class="input-padrao" placeholder="Ex: Seu José" required />
+          </div>
+          <div class="campo">
+            <label for="novo-idoso-parentesco">Grau de Parentesco</label>
+            <input type="text" id="novo-idoso-parentesco" class="input-padrao" placeholder="Ex: Esposo / Filho(a)" required />
+          </div>
+          <div class="campo">
+            <label for="novo-idoso-plano">Modalidade do Plano</label>
+            <select id="novo-idoso-plano" class="input-padrao">
+              <option value="premium">Premium (R$ 39,90/mês - Clonagem Vocal e Memórias Ilimitadas)</option>
+              <option value="freemium">Freemium (Gratuito - Até 5 memórias e 15 min/mês)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-acao">Criar Perfil e Gerar PIN</button>
+        </form>
+      </section>
+
+      <section class="card col-6">
+        <span class="secao-tag">Base Afetiva Criptografada</span>
+        <h2>Cadastrar Memória ou História Feliz</h2>
+        <p class="card-desc">A IA usa essas memórias para validar sentimentos e acalmar crises de desorientação.</p>
+        <form id="form-memoria">
+          <div class="campo">
+            <label for="memoria-titulo">Título da Lembrança</label>
+            <input type="text" id="memoria-titulo" class="input-padrao" placeholder="Ex: Nossas tardes na varanda" required />
+          </div>
+          <div class="campo">
+            <label for="memoria-categoria">Categoria</label>
+            <select id="memoria-categoria" class="input-padrao">
+              <option value="afetiva">Lembrança Afetiva</option>
+              <option value="cotidiano">Rotina e Cotidiano</option>
+              <option value="marcante">Data Marcante / Família</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="memoria-conteudo">Detalhes Afetivos (Criptografados AES-256)</label>
+            <textarea id="memoria-conteudo" rows="4" class="input-padrao" placeholder="Descreva lugares, cheiros, músicas e histórias felizes..." required></textarea>
+          </div>
+          <button type="submit" class="btn-acao">Salvar Memória no Banco</button>
+        </form>
+      </section>
+
+      <section class="card col-6">
+        <span class="secao-tag">Síntese Vocal & Conformidade LGPD</span>
+        <h2>Amostra de Áudio/Vídeo & Consentimento LGPD</h2>
+        <p class="card-desc">Envie amostra de áudio ou vídeo do ente querido para treinar a síntese vocal acolhedora.</p>
+        <form id="form-voz">
+          <div class="campo">
+            <label for="arquivo-voz">Arquivo de Áudio ou Vídeo (.mp3, .wav, .ogg, .mp4)</label>
+            <input type="file" id="arquivo-voz" accept="audio/*,video/*" class="input-padrao" required />
+          </div>
+
+          <div class="box-lgpd">
+            <label for="check-lgpd">
+              <input type="checkbox" id="check-lgpd" required />
+              <span>
+                <strong>Consentimento Explícito (LGPD):</strong> Declaro ser responsável legal/familiar e autorizo o uso exclusivo e criptografado desta amostra vocal para geração de voz sintética no ecossistema ECOs.
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-acao">Processar Amostra Vocal</button>
+        </form>
+
+        <hr style="margin:1.4rem 0; border:none; border-top:1px solid #e2e8f0;" />
+
+        <div>
+          <h3 style="font-size:0.98rem; color:#0f172a;">Direito ao Esquecimento (LGPD)</h3>
+          <p style="font-size:0.84rem; color:#475569; margin-top:0.25rem;">
+            Remove definitivamente o perfil do idoso, memórias, amostras vocais e histórico de sessões.
+          </p>
+          <button type="button" id="btn-esquecimento" class="btn-esquecimento">
+            Apagar Todos os Dados Definitivamente
+          </button>
+        </div>
+      </section>
+
+      <section class="card col-6">
+        <span class="secao-tag">Acompanhamento Emocional</span>
+        <h2>Histórico de Interações e Emoções</h2>
+        <p class="card-desc">Registro das conversas realizadas e estados emocionais acolhidos pela IA.</p>
+        <div id="lista-sessoes"></div>
+      </section>
+
+      <section class="card col-12">
+        <span class="secao-tag">Contexto Familiar Criptografado</span>
+        <h2>Memórias Ativas deste Idoso</h2>
+        <p class="card-desc">Gerencie as lembranças disponíveis para o orquestrador conversacional.</p>
+        <div id="lista-memorias"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast-feedback" role="status" aria-live="polite"></div>
+
+  <script src="../js/api-local.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

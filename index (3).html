@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECOs - Conversa Afetiva</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="../estilo.css" />
+</head>
+<body class="modo-idoso">
+
+  <header class="idoso-topo">
+    <div class="marca-ecos">
+      <a href="../" style="color:inherit; text-decoration:none;">ECOs</a>
+    </div>
+    <div class="controles-acessibilidade">
+      <button type="button" id="btn-fonte" class="btn-acess" aria-pressed="false">
+        A+ Letra Maior
+      </button>
+      <button type="button" id="btn-contraste" class="btn-acess" aria-pressed="false">
+        Alto Contraste
+      </button>
+      <button type="button" id="btn-trocar-idoso" class="btn-acess oculto">
+        Trocar Perfil
+      </button>
+    </div>
+  </header>
+
+  <section id="tela-pin-idoso" class="card-login-idoso">
+    <h1 style="font-size:1.75rem; margin-bottom:0.5rem;">Olá! Digite seu código de 4 números</h1>
+    <p style="color:#94a3b8; font-size:1.05rem;">
+      Informe o PIN cadastrado pelo seu familiar ou cuidador para iniciar a conversa.
+    </p>
+
+    <form id="form-pin-idoso">
+      <input
+        type="password"
+        id="input-pin"
+        class="input-pin-gigante"
+        maxlength="4"
+        inputmode="numeric"
+        pattern="[0-9]{4}"
+        placeholder="••••"
+        autocomplete="off"
+        aria-label="Código PIN de 4 dígitos"
+        required
+      />
+
+      <button type="submit" class="btn-pin-entrar">ENTRAR PARA CONVERSAR</button>
+    </form>
+
+    <p id="erro-pin" style="color:#fca5a5; font-weight:700; margin-top:1rem;"></p>
+  </section>
+
+  <main id="tela-conversa-idoso" class="idoso-palco oculto" role="main">
+    <div id="badge-perfil-idoso" class="faixa-perfil-ativo"></div>
+
+    <div id="orbe-vocal" class="orbe-vocal" aria-hidden="true">
+      <div class="onda-pulso"></div>
+      <span style="font-size: 4.2rem;">💛</span>
+    </div>
+
+    <h1 id="status-chamada" class="titulo-estado" aria-live="polite">
+      Estou aqui com você.
+    </h1>
+
+    <div id="legenda-resposta" class="painel-legenda" role="region" aria-live="assertive">
+      Toque no botão dourado abaixo quando quiser conversar.
+    </div>
+
+    <button type="button" id="btn-falar" class="btn-falar-principal" aria-label="Toque para falar com seu ente querido">
+      <span id="icone-btn">🎙️</span>
+      <span id="texto-btn">TOCAR PARA FALAR</span>
+    </button>
+
+    <form id="form-texto-rapido" class="caixa-simulacao" aria-label="Enviar mensagem escrita">
+      <input type="text" id="input-fala-texto" placeholder="Ou escreva aqui o que deseja dizer..." aria-label="Escreva sua fala" />
+      <button type="submit">Enviar</button>
+    </form>
+  </main>
+
+  <footer style="text-align:center; color:#94a3b8; font-size:0.9rem;">
+    ECOs • Ressoando Memórias e Afetos
+  </footer>
+
+  <script src="../js/api-local.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
